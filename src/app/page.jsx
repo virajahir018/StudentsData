@@ -102,7 +102,10 @@ export default function Home() {
   };
 
   const filteredUsers = users.filter((item) =>
-    item.name.toLowerCase().includes(search.toLowerCase())
+    item.name.toLowerCase().includes(search.toLowerCase()) ||
+    item.age.toString().includes(search) ||
+    item.city.toLowerCase().includes(search.toLowerCase()) ||
+    item.email.toLowerCase().includes(search.toLowerCase()) 
   );
 
   return (
