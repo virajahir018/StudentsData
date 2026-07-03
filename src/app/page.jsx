@@ -35,7 +35,6 @@ export default function Home() {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    // Empty Validation
     if (
       form.name.trim() === "" ||
       form.age.trim() === "" ||
@@ -46,14 +45,13 @@ export default function Home() {
       return;
     }
 
-    // Duplicate Email Validation
     const emailExists = users.some(
       (user) =>
         user.email.toLowerCase() === form.email.toLowerCase() &&
         user.id !== editId
-      );
+    );
 
-      console.log(users)
+    console.log(users)
 
 
     if (emailExists) {
@@ -62,7 +60,6 @@ export default function Home() {
     }
 
     if (editId) {
-      // Update
       const updatedUsers = users.map((user) =>
         user.id === editId ? { ...form, id: editId } : user
       );
@@ -105,7 +102,7 @@ export default function Home() {
     item.name.toLowerCase().includes(search.toLowerCase()) ||
     item.age.toString().includes(search) ||
     item.city.toLowerCase().includes(search.toLowerCase()) ||
-    item.email.toLowerCase().includes(search.toLowerCase()) 
+    item.email.toLowerCase().includes(search.toLowerCase())
   );
 
   return (
@@ -194,7 +191,7 @@ export default function Home() {
                   >
                     Edit
                   </button>
-                  
+
 
                   <button
                     className="delete"
